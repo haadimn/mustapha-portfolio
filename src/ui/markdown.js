@@ -7,7 +7,7 @@ export function escapeHtml(str) {
 }
 
 function linkify(str) {
-  return str.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+  return str.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 }
 
 // ponytail: regex/line-based conversion, not a real markdown parser — only

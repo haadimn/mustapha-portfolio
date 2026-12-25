@@ -19,14 +19,17 @@ export function markerObjectRules(k) {
   return [
     {
       match: { type: "prop" },
-      comps: ({ width, height, properties }) =>
-        properties.slug
-          ? [
-              k.area({ shape: new k.Rect(k.vec2(), width, height) }),
-              "project-marker",
-              { slug: properties.slug },
-            ]
-          : [],
+      comps: ({ width, height, properties }) => {
+        if (!properties.slug) return [];
+        // The ringing phone's solid body scales up to 1.3x (down and right),
+        // pushing the player off an equal-sized marker. Pad past that.
+        const pad = properties.slug === "phone" ? 6 : 0;
+        return [
+          k.area({ shape: new k.Rect(k.vec2(-pad), width + pad * 2, height + pad * 2) }),
+          "project-marker",
+          { slug: properties.slug },
+        ];
+      },
     },
     {
       match: { type: "prop" },
