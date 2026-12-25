@@ -30,6 +30,12 @@
   overflow: hidden;
 }
 
+/* The box ignores the pointer; links must still be clickable. */
+#textbox-root a {
+  color: #ffd866;
+  pointer-events: auto;
+}
+
 #textbox-root.visible {
   display: block;
 }
